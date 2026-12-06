@@ -15,7 +15,7 @@
   --hi:light-dark(#e8461f,#ffd23f);--star:#ffbf1f;--btn:#ff5a36;--btnInk:#fff;--btnSh:#c43a1b;
   --gh:light-dark(#fff,#2a3c34);--ghInk:var(--ink);--ghLine:var(--line);--ghSh:light-dark(#1e2b2524,#0006)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/20px 20px,var(--page);color:var(--chrome);font:500 16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;font-feature-settings:"palt";overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
 header{display:flex;align-items:center;gap:clamp(10px,3vw,24px);padding:10px max(3vw,14px);flex-wrap:wrap;min-height:66px;color:var(--ink)}
 h1{margin:0;font:800 clamp(24px,4vw,30px)/1.05 "Outfit","Zen Kaku Gothic New",sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}

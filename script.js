@@ -776,4 +776,6 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 openTitle();checkAch();requestAnimationFrame(frame);
+// installed app (PWA): offline support. Only over http(s); skipped in sandboxes that block it.
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
