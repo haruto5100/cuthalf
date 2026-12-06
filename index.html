@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CutHalf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/><path d="M4 12a8 8 0 0 1 8-8v16a8 8 0 0 1-8-8z" fill="#ff5a36"/><path d="M12 4a8 8 0 0 1 0 16z" fill="#3fa7ff"/></svg>CutHalf</h1>
+  <div id="stats"></div>
+  <button class="ghost" id="bSnd" aria-pressed="true" aria-label="効果音" title="効果音のON/OFF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="off" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="ghost" id="bMenu" hidden>メニュー</button>
+</header>
+<main id="board">
+  <canvas id="cv" aria-label="図形をスワイプで切るゲーム盤"></canvas>
+  <div class="hud" id="hud"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div class="panel tp" id="pStart">
+    <div class="title">
+      <div class="logo"><svg class="hero" viewBox="0 0 124 124" aria-hidden="true">
+        <g class="l"><path d="M60 14a48 48 0 0 0 0 96z" fill="#ff5a36" stroke="#0d3324" stroke-width="5" stroke-linejoin="round"/><ellipse cx="30" cy="76" rx="7" ry="4.5" fill="#ffffff55"/><ellipse cx="44" cy="58" rx="5.5" ry="7" fill="#0d3324"/><circle cx="45.5" cy="55" r="2" fill="#fff"/><path d="M48 78q6 7 12 7" stroke="#0d3324" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+        <g class="r"><path d="M64 14a48 48 0 0 1 0 96z" fill="#3fa7ff" stroke="#0d3324" stroke-width="5" stroke-linejoin="round"/><ellipse cx="94" cy="76" rx="7" ry="4.5" fill="#ffffff55"/><ellipse cx="80" cy="58" rx="5.5" ry="7" fill="#0d3324"/><circle cx="81.5" cy="55" r="2" fill="#fff"/><path d="M64 85q6 0 12-7" stroke="#0d3324" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+        <path class="slash" d="M62 2V122" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <h2 class="tname">Cut<em>Half</em></h2></div>
+      <p class="tag">図形を一刀で、ぴったり半分に。</p>
+      <div id="menuList"></div>
+      <div class="tfoot">
+        <div class="tb"><button class="ghost" id="bRec">記録・図鑑</button><button class="ghost" id="bHow">遊び方</button><button class="ghost" id="bSet">設定</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="pHow" hidden>
+    <div class="card sheet howc">
+      <h2>遊び方</h2>
+      <ul class="how">
+        <li><b style="--hc:#ff5a36">切る</b><span>図形をスワイプ。指を離した線の延長が刃の通り道</span></li>
+        <li><b style="--hc:#3fa7ff">誤差</b><span>左右の面積の50%からのずれ。許容誤差を超えると刃が1本折れる</span></li>
+        <li><b style="--hc:#ffbf1f">完璧</b><span>誤差0.3%未満。刃が1本戻る</span></li>
+        <li><b style="--hc:#9b7bff">★</b><span>ステージは誤差の平均とミスの有無で★1〜3。★を集めると次のワールドが開く</span></li>
+        <li><b style="--hc:#1fbf86">特殊</b><span>刃の向き固定・ピンのステージは、押したまま位置や向きを決めて、離して切る</span></li>
+      </ul>
+      <div class="btns"><button id="bHowBack">タイトルへ</button></div>
+    </div>
+  </div>
+  <div class="panel" id="pSet" hidden>
+    <div class="card sheet setc">
+      <h2>設定</h2>
+      <label class="sw"><span><b>効果音</b><em>切る音・判定音・ファンファーレ</em></span><input type="checkbox" id="optSound" role="switch"><i></i></label>
+      <label class="sw"><span><b>振動</b><em>対応している端末のみ（Androidなど）</em></span><input type="checkbox" id="optVibe" role="switch"><i></i></label>
+      <div class="btns"><button id="bSetBack">タイトルへ</button></div>
+    </div>
+  </div>
+  <div class="panel top" id="pSelect" hidden>
+    <div class="sel sheet">
+      <div class="selHead"><h2>メインモード</h2><b id="totStars"></b><button class="ghost" id="bTitle">タイトルへ</button></div>
+      <div id="worlds"></div>
+    </div>
+  </div>
+  <div class="panel top" id="pRec" hidden>
+    <div class="sel sheet">
+      <div class="selHead"><h2>記録・図鑑</h2><button class="ghost" id="bRecBack">タイトルへ</button></div>
+      <div id="recBody"></div>
+    </div>
+  </div>
+  <div class="panel" id="pResult" hidden>
+    <div class="card sheet">
+      <p id="rTag"></p>
+      <h2 id="rTitle"></h2>
+      <div class="stars" id="rStars"></div>
+      <ul class="conds" id="rConds"></ul>
+      <div class="hist" id="rHist"></div>
+      <p id="rNote"></p>
+      <div class="btns"><button id="bNext">次へ</button><button class="ghost" id="bRetry">リトライ</button><button class="ghost" id="bSel">ステージ選択</button></div>
+    </div>
+  </div>
+  <div class="panel" id="pOver" hidden>
+    <div class="card sheet">
+      <p id="oTitle">刃が尽きました</p>
+      <div class="big" id="oScore">0</div>
+      <p class="rec" id="oRec"></p>
+      <p id="oInfo"></p>
+      <div class="hist" id="oHist"></div>
+      <div class="btns"><button id="bAgain">もう一度</button><button class="ghost" id="bCopy">結果をコピー</button><button class="ghost" id="bSel2">タイトルへ</button></div>
+      <p class="hint">画面のどこかをタップしてもう一度</p>
+    </div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

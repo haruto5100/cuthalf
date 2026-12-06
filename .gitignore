@@ -1,0 +1,13 @@
+# local preview copies (fonts embedded for the offline preview)
+_preview.html
+*.single.html
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
